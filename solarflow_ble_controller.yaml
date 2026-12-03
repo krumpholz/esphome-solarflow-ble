@@ -135,6 +135,12 @@ api:
 
 ota:
   - platform: esphome
+    on_begin:
+      - lambda: id(ota_active) = true;
+    on_abort:
+      - lambda: id(ota_active) = false;
+    on_error:
+      - lambda: id(ota_active) = false;
 
 # Wi-Fi provisioning
 # -----------------
@@ -334,6 +340,9 @@ esp32_ble_tracker:
             }
             
 globals:
+  - id: ota_active
+    type: bool
+    initial_value: 'false'
 
   - id: solarflow_led_booting
     type: bool
@@ -3003,9 +3012,18 @@ text_sensor:
                   id: solarflow2_receive
                   x: !lambda return x;
 interval:
+  - interval: 60s
+    then:
+      - lambda: |-
+          const uint32_t caps = MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT;
+          ESP_LOGI("solarflow_heap", "V3.0.0-dev.1 internal heap: free=%u minimum=%u largest=%u bytes",
+                   unsigned(heap_caps_get_free_size(caps)), unsigned(heap_caps_get_minimum_free_size(caps)),
+                   unsigned(heap_caps_get_largest_free_block(caps)));
+
   - interval: 1s
     then:
       - lambda: |-
+          if (id(ota_active)) return;
           using Client = esphome::ble_client::BLEClient;
           using State = esphome::esp32_ble_tracker::ClientState;
           using ScanState = esphome::ble_device_base::ScannerState;
@@ -3031,7 +3049,7 @@ interval:
             }
           };
           static Recovery recovery[2];
-          Client *clients[] = {&id(solarflow_ble), &id(solarflow2_ble)};
+          Client *clients[] = {id(solarflow_ble), id(solarflow2_ble)};
           static bool registered = false;
           if (!registered) {
             for (int i = 0; i < 2; ++i) clients[i]->register_ble_node(&recovery[i]);
@@ -3078,6 +3096,7 @@ interval:
               if (!r.started) r.started = now;
               if (!wanted || *changes[i] || now - r.started >= 30000) {
                 c->set_auto_connect(false);
+                if (!r.cancelling && wanted && !*changes[i]) id(solarflow_led_error_hold).execute();
                 r.cancelling = true;
                 *changes[i] = true;
                 if ((!r.last_cancel || now - r.last_cancel >= 10000) &&
@@ -3101,7 +3120,7 @@ interval:
               transient = true;
             }
           }
-          auto &tracker = id(solarflow_tracker);
+          auto &tracker = *id(solarflow_tracker);
           if (blocked && !healthy) {
             tracker.stop_scan();
             stack->disable();
