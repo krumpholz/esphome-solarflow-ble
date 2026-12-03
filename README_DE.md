@@ -1,4 +1,4 @@
-# ESPHome SolarFlow BLE Controller – V2.0
+# ESPHome SolarFlow BLE Controller – V3.0
 
 Inoffizieller ESPHome-BLE-Controller für Zendure-SolarFlow-Geräte mit `ZenHA...`-Bluetooth-Namen.
 
@@ -14,9 +14,13 @@ Wenn dir dieses Projekt hilft, kannst du die Pflege und Weiterentwicklung unters
 
 Deine Unterstützung hilft dabei, das Projekt zu pflegen, zu testen, zu dokumentieren und frei verfügbar zu halten.
 
-## V2.0
+## Zwei Geräte einrichten
 
-Die getestete V2.0 sendet **keine `deviceId`** mehr. Das Zielgerät wird bereits durch die ausgewählte BLE/GATT-Verbindung bestimmt. `getAll` und alle Schreibbefehle arbeiten in dieser Releasefassung ohne gerätespezifische ID.
+Ein ESP32-S3 steuert bis zu zwei SolarFlow-Geräte unabhängig voneinander. Der zweite Platz startet auf **Off**. Stelle in Home Assistant **SolarFlow 2 Bluetooth Mode** auf **Scan**, prüfe die fünf gemeinsamen Treffer und wähle das zweite Gerät unter **SolarFlow 2 BLE Scan Selection**. Sobald **SolarFlow 2 BLE Control Ready** eingeschaltet ist, kannst du Sollwerte senden. Jeder Platz speichert seine eigene Adresse. **Off** gibt das jeweilige Gerät für die App frei. Trenne die App und wähle **On**, um die gespeicherte Verbindung wiederherzustellen. Ein Scan auf einem belegten Platz trennt dessen Verbindung.
+
+Behalte beim OTA-Update den bisherigen ESPHome-Knotennamen und API-Schlüssel bei. Gerät 1 behält die Entitätsnamen aus V2.0. Prüfe bei Node-RED die tatsächlichen IDs in Home Assistant, besonders wenn deine bisherigen IDs deutsche Namen enthalten.
+
+Die getestete V3.0 sendet **keine `deviceId`** mehr. Das Zielgerät wird bereits durch die ausgewählte BLE/GATT-Verbindung bestimmt. `getAll` und alle Schreibbefehle arbeiten in dieser Releasefassung ohne gerätespezifische ID.
 
 ## Installation
 
@@ -36,7 +40,7 @@ Die ausgewählte BLE-MAC und der Address Type werden dauerhaft gespeichert.
 
 | Modus | Funktion |
 |---|---|
-| Off | Scanner aus, Auto-Connect aus, SolarFlow-Verbindung getrennt, Ready-Status zurückgesetzt. |
+| Off | Auto-Connect für diesen Platz aus, SolarFlow-Verbindung getrennt, Ready-Status zurückgesetzt. |
 | Scan | Sucht nach Geräten, deren BLE-Name mit `ZenHA` beginnt. |
 | On | Verbindet sich mit der gespeicherten Auswahl. |
 
@@ -71,6 +75,6 @@ Getestetes Profil: ESP32-S3 DevKitC-1 kompatibel, 16 MB Flash, ESP-IDF, WS2812 a
 
 ## OTA
 
-Die getestete V2.0 verwendet ESPHome-OTA ohne Passwort. Ein OTA-Passwort kann optional nach der Anleitung im englischen README ergänzt werden.
+Die getestete V3.0 verwendet ESPHome-OTA ohne Passwort. Ein OTA-Passwort kann optional nach der Anleitung im englischen README ergänzt werden.
 
 Weitere Details stehen in `docs/`.

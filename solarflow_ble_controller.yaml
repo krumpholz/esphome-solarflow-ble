@@ -1,5 +1,5 @@
 # ============================================================
-# SolarFlow BLE Controller V3.0.0-dev.1
+# SolarFlow BLE Controller V3.0
 #
 # Unofficial ESPHome BLE controller for Zendure SolarFlow.
 # This project is not affiliated with, sponsored by, or endorsed by Zendure.
@@ -3016,7 +3016,7 @@ interval:
     then:
       - lambda: |-
           const uint32_t caps = MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT;
-          ESP_LOGI("solarflow_heap", "V3.0.0-dev.1 internal heap: free=%u minimum=%u largest=%u bytes",
+          ESP_LOGI("solarflow_heap", "V3.0 internal heap: free=%u minimum=%u largest=%u bytes",
                    unsigned(heap_caps_get_free_size(caps)), unsigned(heap_caps_get_minimum_free_size(caps)),
                    unsigned(heap_caps_get_largest_free_block(caps)));
 

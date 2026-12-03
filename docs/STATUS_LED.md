@@ -8,9 +8,9 @@ Priority is evaluated from top to bottom:
 2. boot
 3. Wi-Fi disconnected
 4. five-second Wi-Fi-connected confirmation
-5. BLE Off
-6. BLE Scan
-7. BLE ready
+5. both slots Off
+6. either slot scanning
+7. all enabled slots ready
 8. BLE On but not yet ready
 
 | State | RGB setting | Brightness | Effect |

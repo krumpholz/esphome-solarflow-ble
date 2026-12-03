@@ -2,7 +2,7 @@
 
 ## Scope
 
-This document describes the behavior implemented by `solarflow_ble_controller.yaml` V2.0. It is not vendor documentation.
+This document describes the behavior implemented by `solarflow_ble_controller.yaml` V3.0. It is not vendor documentation.
 
 ## BLE transport
 

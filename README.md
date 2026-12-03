@@ -1,13 +1,13 @@
 # ESPHome Zendure SolarFlow BLE Controller for Home Assistant
 
-[Project page](https://krumpholz.github.io/esphome-solarflow-ble/) • [Release V2.0](https://github.com/krumpholz/esphome-solarflow-ble/releases/tag/V2.0) • [Support on Ko-fi](https://ko-fi.com/krumpholzopensource)
+[Project page](https://krumpholz.github.io/esphome-solarflow-ble/) • [Release V3.0](https://github.com/krumpholz/esphome-solarflow-ble/releases/tag/V3.0) • [Support on Ko-fi](https://ko-fi.com/krumpholzopensource)
 
 Unofficial local **ESPHome BLE controller for Zendure SolarFlow** battery systems, built for **Home Assistant** and the **ESP32-S3**. It communicates with compatible SolarFlow devices over Bluetooth Low Energy (BLE), provides local monitoring and control, and does not require target Wi-Fi credentials to be embedded in the public firmware configuration.
 
 The controller discovers nearby Zendure SolarFlow devices whose Bluetooth name starts with `ZenHA`, lets you select a device in Home Assistant, reads SolarFlow battery state, and controls supported power, AC mode and SOC settings through ESPHome.
 
 **Project website:** https://krumpholz.github.io/esphome-solarflow-ble/  
-**Release:** V2.0  
+**Release:** V3.0<br>
 **Tested ESPHome version:** 2026.8.2  
 **Target:** ESP32-S3 DevKitC-1, 16 MB flash, ESP-IDF
 
@@ -38,7 +38,13 @@ ESPHome Device Builder can import an existing YAML configuration directly.
 
 The ESPHome Device Builder documentation describes **Import from File** as the option for uploading an existing `.yaml` or `.yml` ESPHome configuration.
 
-## What V2.0 does
+## Two-device setup
+
+One ESP32-S3 can control two SolarFlow units independently. Slot 2 defaults to **Off**. In Home Assistant, set **SolarFlow 2 Bluetooth Mode** to **Scan**, inspect the five shared results and choose the second unit in **SolarFlow 2 BLE Scan Selection**. Wait for **SolarFlow 2 BLE Control Ready** before sending a setpoint. Each slot stores its own address. Select **Off** to release that unit for the app, then close the app connection and select **On** to reconnect. Scanning an occupied slot disconnects that slot.
+
+For OTA upgrades, keep the existing ESPHome node name and API encryption key. Slot 1 retains the V2.0 entity names. Check the actual entity IDs in Home Assistant when updating Node-RED flows, especially if your previous IDs used German names.
+
+## What V3.0 does
 
 - Discovers nearby `ZenHA...` devices and lets the user select one in Home Assistant.
 - Stores the selected BLE MAC address and BLE address type persistently.
@@ -110,7 +116,7 @@ Generate a new API encryption key for every installation. Do not publish your re
 
 ### Optional OTA password
 
-V2.0 intentionally keeps native ESPHome OTA configured without a password, matching the tested firmware. ESPHome supports an optional OTA password. To enable it, change:
+V3.0 keeps native ESPHome OTA configured without a password, matching the tested firmware. ESPHome supports an optional OTA password. To enable it, change:
 
 ```yaml
 ota:
@@ -131,7 +137,7 @@ and add `ota_password` to your private `secrets.yaml`.
 
 | Mode | Behavior |
 |---|---|
-| Off | Stops scanner, disables auto-connect, disconnects the SolarFlow BLE client and clears ready state. It does not intentionally tear down the global BLE stack during a normal mode change. |
+| Off | Disables auto-connect for this slot, disconnects the SolarFlow BLE client and clears ready state. It does not intentionally tear down the global BLE stack during a normal mode change. |
 | Scan | Enables BLE, clears the five result slots and scans for advertisements whose name starts with `ZenHA`. |
 | On | Uses the stored MAC/address type, enables auto-connect and starts the scanner until the selected device is found. |
 
@@ -193,7 +199,7 @@ This project uses an unofficial, reverse-engineered BLE protocol. Firmware chang
 - `SECURITY.md` — security notes
 - `DISCLAIMER.md` — project disclaimer
 - `CONTRIBUTING.md` — contribution guidance
-- `VALIDATION.md` — static release validation performed for V2.0
+- `VALIDATION.md` — static release validation for V3.0
 - `.github/workflows/validate.yml` — ESPHome 2026.8.2 CI validation
 
 ## License

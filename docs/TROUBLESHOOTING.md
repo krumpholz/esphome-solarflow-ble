@@ -14,7 +14,7 @@ Select the result in **SolarFlow BLE Scan Selection**. Selection stores the MAC/
 
 ## BLE remains in CONNECTING
 
-The release contains a watchdog. If CONNECTING persists for roughly 30 seconds, it performs a full BLE-stack recovery and retries the selected device. The status LED pulses red during the recovery hold.
+The release contains a watchdog. If CONNECTING persists for roughly 30 seconds, it requests cancellation for the affected slot. A shared stack reset is a fallback after roughly 45 seconds when no healthy connection exists. The status LED pulses red during the recovery hold.
 
 ## BLE connected but Control Ready is OFF
 
@@ -28,7 +28,7 @@ Writes are intentionally blocked until the ready state is true.
 
 ## Need to use another BLE client
 
-Set **SolarFlow Bluetooth Mode** to **Off** first. This disconnects the SolarFlow client and stops scanning/auto-connect without deliberately performing the full watchdog-style BLE-stack teardown.
+Set **SolarFlow Bluetooth Mode** to **Off** first. This disconnects the SolarFlow client and disables auto-connect for that slot without deliberately performing the full watchdog-style BLE-stack teardown.
 
 ## Wi-Fi credentials must be changed
 
@@ -40,4 +40,4 @@ Verify the actual RGB LED pin for the exact ESP32-S3 board revision. The tested 
 
 ## Compile fails after upgrading ESPHome
 
-The V2.0 release is validated against ESPHome 2026.8.2. Compare breaking changes in the newer ESPHome version before changing working BLE logic.
+The V3.0 release is validated against ESPHome 2026.8.2. Compare breaking changes in the newer ESPHome version before changing working BLE logic.

@@ -2,6 +2,8 @@
 
 Entity IDs in Home Assistant are generated from the names below and can be changed by Home Assistant/user configuration. Internal ESPHome IDs are shown for development reference.
 
+The tables list slot 1 and controller-wide entities. Slot 2 has matching mode and selection controls, readiness indicators, writable numbers, battery telemetry, disconnect count and selected MAC. Its names start with **SolarFlow 2** and the corresponding IDs start with `sf2_`. Wi-Fi, restart, the LED and the five scan results are shared.
+
 ## Selects
 
 | Name | ESPHome ID | Purpose |

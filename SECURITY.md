@@ -16,7 +16,7 @@ The setup access point password is stored as `!secret wifi_setup_password`. Use 
 
 ## OTA
 
-The tested V2.0 configuration enables native ESPHome OTA without a password. ESPHome supports optional OTA password protection; the exact optional configuration is documented in `README.md`.
+The released V3.0 configuration enables native ESPHome OTA without a password. ESPHome supports optional OTA password protection; the exact optional configuration is documented in `README.md`.
 
 ## Reporting a vulnerability
 

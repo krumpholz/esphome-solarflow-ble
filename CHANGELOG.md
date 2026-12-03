@@ -1,5 +1,11 @@
 # Changelog
 
+## V3.0 — 2026-12-03
+
+- Added a second independent BLE connection with persistent device selection, readiness, telemetry and writable limits.
+- Shared the scanner and protected a healthy connection during recovery of the other slot.
+- Verified independent operation, app handover and reconnection of both units after ESP restart.
+
 ## V2.0 — 2026-09-16
 
 - Removed the legacy per-device `deviceId` from all outgoing protocol payloads.
